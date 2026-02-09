@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas Flip - 德州换牌扑克</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="lobby" class="screen">
+        <div class="casino-logo">
+            <h1>🎰 TEXAS FLIP 🎰</h1>
+            <p class="subtitle">德州换牌扑克</p>
+        </div>
+        
+        <div class="join-panel">
+            <input type="text" id="nicknameInput" placeholder="输入昵称" maxlength="20" />
+            <button id="joinBtn" class="action-btn primary">加入游戏</button>
+            <div id="joinError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <div id="gameRoom" class="screen hidden">
+        <div class="game-header">
+            <div class="game-info">
+                <div class="pot-display">
+                    <span class="label">底池:</span>
+                    <span id="potAmount" class="amount">$0</span>
+                </div>
+                <div class="phase-display">
+                    <span id="gamePhase">等待中</span>
+                </div>
+                <div class="timer-display">
+                    <span class="label">倒计时:</span>
+                    <span id="turnTimer">-</span>
+                </div>
+            </div>
+            <button id="startGameBtn" class="action-btn">开始游戏</button>
+        </div>
+
+        <div class="poker-table">
+            <div class="community-cards" id="communityCards">
+                <div class="card-placeholder"></div>
+                <div class="card-placeholder"></div>
+                <div class="card-placeholder"></div>
+                <div class="card-placeholder"></div>
+                <div class="card-placeholder"></div>
+            </div>
+
+            <div class="players-area" id="playersArea">
+                <!-- Players will be dynamically added here -->
+            </div>
+        </div>
+
+        <div class="my-hand-section">
+            <h3>你的手牌</h3>
+            <div class="my-cards" id="myCards">
+                <!-- Player's cards will appear here -->
+            </div>
+        </div>
+
+        <div class="action-panel">
+            <div class="action-buttons">
+                <button id="foldBtn" class="action-btn danger">弃牌 (Fold)</button>
+                <button id="checkBtn" class="action-btn">过牌 (Check)</button>
+                <button id="callBtn" class="action-btn">跟注 (Call) <span id="callAmount"></span></button>
+                <button id="raiseBtn" class="action-btn warning">加注 (Raise)</button>
+                <button id="allInBtn" class="action-btn critical">全下 (All-In)</button>
+            </div>
+            <div class="raise-controls hidden" id="raiseControls">
+                <input type="number" id="raiseAmount" placeholder="加注金额" min="0" />
+                <button id="confirmRaise" class="action-btn">确认</button>
+                <button id="cancelRaise" class="action-btn">取消</button>
+            </div>
+        </div>
+
+        <div class="swap-panel">
+            <h4>换牌操作</h4>
+            <p class="info-text">点击你的一张手牌，然后点击其他玩家的手牌来交换（无需对方同意）</p>
+            <div id="swapStatus" class="swap-status"></div>
+        </div>
+    </div>
+
+    <div id="messageBox" class="message-box hidden"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.0/signalr.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
